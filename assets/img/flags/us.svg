@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 741 390">
+<rect width="741" height="390" fill="#fff"/>
+<g fill="#b22234">
+<rect width="741" height="30"/><rect y="60" width="741" height="30"/><rect y="120" width="741" height="30"/>
+<rect y="180" width="741" height="30"/><rect y="240" width="741" height="30"/><rect y="300" width="741" height="30"/><rect y="360" width="741" height="30"/>
+</g>
+<rect width="296.4" height="210" fill="#3c3b6e"/>
+<g fill="#fff">
+<circle cx="24" cy="20" r="6"/><circle cx="72" cy="20" r="6"/><circle cx="120" cy="20" r="6"/><circle cx="168" cy="20" r="6"/><circle cx="216" cy="20" r="6"/><circle cx="264" cy="20" r="6"/>
+<circle cx="48" cy="52" r="6"/><circle cx="96" cy="52" r="6"/><circle cx="144" cy="52" r="6"/><circle cx="192" cy="52" r="6"/><circle cx="240" cy="52" r="6"/>
+<circle cx="24" cy="84" r="6"/><circle cx="72" cy="84" r="6"/><circle cx="120" cy="84" r="6"/><circle cx="168" cy="84" r="6"/><circle cx="216" cy="84" r="6"/><circle cx="264" cy="84" r="6"/>
+<circle cx="48" cy="116" r="6"/><circle cx="96" cy="116" r="6"/><circle cx="144" cy="116" r="6"/><circle cx="192" cy="116" r="6"/><circle cx="240" cy="116" r="6"/>
+<circle cx="24" cy="148" r="6"/><circle cx="72" cy="148" r="6"/><circle cx="120" cy="148" r="6"/><circle cx="168" cy="148" r="6"/><circle cx="216" cy="148" r="6"/><circle cx="264" cy="148" r="6"/>
+<circle cx="48" cy="180" r="6"/><circle cx="96" cy="180" r="6"/><circle cx="144" cy="180" r="6"/><circle cx="192" cy="180" r="6"/><circle cx="240" cy="180" r="6"/>
+</g>
+</svg>
