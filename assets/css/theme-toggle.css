@@ -41,7 +41,7 @@
 }
 
 :root[data-theme="light"] h1 {
-  color: #c15b79;
+  color: #4f8068;
 }
 
 :root[data-theme="light"] h2,
@@ -49,7 +49,7 @@
 :root[data-theme="light"] h4,
 :root[data-theme="light"] h5,
 :root[data-theme="light"] h6 {
-  color: #e36b8f;
+  color: #5f9877;
 }
 
 :root[data-theme="dark"] h1,
