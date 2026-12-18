@@ -156,9 +156,8 @@
 :root[data-theme="light"] .about-card {
   background: linear-gradient(
     135deg,
-    #cfe8d7 0%,
-    #fdfefd 48%,
-    #d8eedf 100%
+    #e4f2e8 0%,
+    #f0f9f2 100%
   );
   border-color: rgba(95, 152, 119, 0.14);
 }
