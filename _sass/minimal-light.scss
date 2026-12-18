@@ -17,7 +17,7 @@
 }
 
 @media (prefers-color-scheme: dark) { 
-  .social-icons a {color: #f03ec9 !important; } 
+  .social-icons a {color: #5f9877 !important; } 
 }
 
 .social-icons a:last-child{margin-right:0}
@@ -217,7 +217,7 @@ body {
 h1 {
   font-family: 'Raleway', sans-serif;
   font-weight: 700;
-  color:#c15b79;
+  color:#4f8068;
   margin:0 0 20px;
   font-size:25px;
 }
@@ -225,7 +225,7 @@ h1 {
 h2 {
   font-family: 'Raleway', sans-serif;
   font-weight: 600;
-  color:#e36b8f;
+  color:#5f9877;
   margin:2px 0px 15px;
   font-size: 130%;
 }
@@ -233,7 +233,7 @@ h2 {
 h3, h4, h5, h6 {
   font-family: 'Raleway', sans-serif;
   font-weight: 500;
-  color:#e36b8f;
+  color:#5f9877;
   margin:0 0 16px;
 }
 
@@ -481,14 +481,14 @@ footer {
 }
 
 .highlight {
-  background-color: #fee9f6;   /* 연한 노랑 형광펜 */
+  background-color: #e7f3eb;   /* 연한 노랑 형광펜 */
   padding: 0 4px;
   border-radius: 2px;
 }
 
 /* 굵게 + 글자색만 (배경 없음) - Research Interests .highlight와 같은 핑크 톤 */
 .text-accent {
-  color: #e36b8f;  /* .highlight 배경 #fee9f6 와 같은 hue, 진한 버전 */
+  color: #5f9877;  /* .highlight 배경 #e7f3eb 와 같은 hue, 진한 버전 */
   font-weight: bold;
 
   a {
@@ -518,8 +518,8 @@ footer {
 }
 .pub-row:hover {
   transform: translateY(-2px);
-  background: linear-gradient(135deg, #fef5fa, #f0f9f2);
-  box-shadow: 0 4px 16px rgba(227, 107, 143, 0.13);
+  background: linear-gradient(135deg, #f4faf6, #f0f9f2);
+  box-shadow: 0 4px 16px rgba(95, 152, 119, 0.13);
 }
 
 /* ── 3) News 타임라인 ── */
@@ -535,7 +535,7 @@ footer {
   top: 4px;
   bottom: 4px;
   width: 2px;
-  background: linear-gradient(to bottom, #e8a0b8, #8ccba0);
+  background: linear-gradient(to bottom, #9fc7ad, #8ccba0);
   border-radius: 2px;
 }
 .timeline-year {
@@ -555,14 +555,14 @@ footer {
   width: 12px;
   height: 12px;
   border-radius: 50%;
-  background: #e36b8f;
+  background: #5f9877;
   border: 2.5px solid #fff;
-  box-shadow: 0 0 0 2px #e36b8f;
+  box-shadow: 0 0 0 2px #5f9877;
 }
 .year-label {
   font-weight: 700;
   font-size: 14px;
-  color: #c15b79;
+  color: #4f8068;
   letter-spacing: 0.5px;
 }
 .timeline-item {
@@ -595,29 +595,29 @@ footer {
 hr {
   border: 0;
   height: 2px;
-  background: linear-gradient(to right, #e8a0b8, #8ccba0, transparent);
+  background: linear-gradient(to right, #9fc7ad, #8ccba0, transparent);
   margin: 28px 0;
 }
 
 /* ── 6) About Me 카드 배경 ── */
 .about-card {
-  background: linear-gradient(135deg, #fef5fa 0%, #f0f9f2 100%);
+  background: linear-gradient(135deg, #f4faf6 0%, #f0f9f2 100%);
   border-radius: 14px;
   padding: 14px 22px;
-  border: 1px solid rgba(227, 107, 143, 0.1);
+  border: 1px solid rgba(95, 152, 119, 0.1);
 }
 
 @media (prefers-color-scheme: dark) {
   .pub-row:hover {
-    background: linear-gradient(135deg, rgba(227,107,143,0.08), rgba(140,203,160,0.08));
+    background: linear-gradient(135deg, rgba(95,152,119,0.08), rgba(140,203,160,0.08));
     box-shadow: 0 4px 16px rgba(0,0,0,0.25);
   }
   .timeline::before {
-    background: linear-gradient(to bottom, rgba(227,107,143,0.4), rgba(140,203,160,0.4));
+    background: linear-gradient(to bottom, rgba(95,152,119,0.4), rgba(140,203,160,0.4));
   }
   .timeline-year::before {
     border-color: #20212b;
-    box-shadow: 0 0 0 2px #e36b8f;
+    box-shadow: 0 0 0 2px #5f9877;
   }
   .year-label {
     color: rgb(62, 183, 240);
@@ -630,11 +630,11 @@ hr {
     color: #777;
   }
   hr {
-    background: linear-gradient(to right, rgba(227,107,143,0.5), rgba(140,203,160,0.4), transparent);
+    background: linear-gradient(to right, rgba(95,152,119,0.5), rgba(140,203,160,0.4), transparent);
   }
   .about-card {
-    background: linear-gradient(135deg, rgba(227,107,143,0.06), rgba(140,203,160,0.06));
-    border-color: rgba(227,107,143,0.12);
+    background: linear-gradient(135deg, rgba(95,152,119,0.06), rgba(140,203,160,0.06));
+    border-color: rgba(95,152,119,0.12);
   }
 }
 
@@ -642,14 +642,14 @@ hr {
 
 /* Light mode */
 :root[data-theme="light"] .about-card {
-  background: linear-gradient(135deg, #fef5fa 0%, #f0f9f2 100%);
-  border-color: rgba(227, 107, 143, 0.10);
+  background: linear-gradient(135deg, #f4faf6 0%, #f0f9f2 100%);
+  border-color: rgba(95, 152, 119, 0.10);
   color: #595959;
 }
 
 :root[data-theme="light"] .pub-row:hover {
-  background: linear-gradient(135deg, #fef5fa, #f0f9f2);
-  box-shadow: 0 4px 16px rgba(227, 107, 143, 0.13);
+  background: linear-gradient(135deg, #f4faf6, #f0f9f2);
+  box-shadow: 0 4px 16px rgba(95, 152, 119, 0.13);
 }
 
 :root[data-theme="light"] .publications ol.bibliography li .author {
@@ -660,17 +660,17 @@ hr {
 :root[data-theme="dark"] .about-card {
   background: linear-gradient(
     135deg,
-    rgba(227, 107, 143, 0.06),
+    rgba(95, 152, 119, 0.06),
     rgba(140, 203, 160, 0.06)
   );
-  border-color: rgba(227, 107, 143, 0.12);
+  border-color: rgba(95, 152, 119, 0.12);
   color: #dadbdf;
 }
 
 :root[data-theme="dark"] .pub-row:hover {
   background: linear-gradient(
     135deg,
-    rgba(227, 107, 143, 0.08),
+    rgba(95, 152, 119, 0.08),
     rgba(140, 203, 160, 0.08)
   );
   box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
@@ -726,7 +726,7 @@ hr {
   background: transparent;
 
   box-shadow:
-    0 0 10px rgba(255, 107, 157, 0.12),
+    0 0 10px rgba(95, 190, 139, 0.12),
     0 0 14px rgba(99, 199, 255, 0.10);
 
   transition:
@@ -747,13 +747,13 @@ hr {
   height: 500%;
 
   background: conic-gradient(
-    #ff5f8f,
+    #5fbe8b,
     #ffb85c,
     #f5e85b,
     #72d99b,
     #59c9ff,
     #9b7cff,
-    #ff5f8f
+    #5fbe8b
   );
 
   animation: projectBorderSpin 2.5s linear infinite;
@@ -785,7 +785,7 @@ hr {
   transform: translateY(-2px) scale(1.03);
 
   box-shadow:
-    0 0 13px rgba(255, 107, 157, 0.25),
+    0 0 13px rgba(95, 190, 139, 0.25),
     0 0 20px rgba(99, 199, 255, 0.20);
 }
 
