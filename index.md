@@ -43,8 +43,10 @@ I am a first-year Ph.D. student at KAIST AI, advised by Prof. [Hyunjung (Kate) S
 ## News
 
 <div class="timeline">
+  <div class="timeline-year"><span class="year-label">2027</span></div>
+  <div class="timeline-item"><span class="timeline-month">Apr</span> <b>Latent2World</b> is accepted to <span class="text-accent">ICLR 2027</span> <img src="{{ '/assets/img/flags/us.svg' | relative_url }}" alt="USA" style="height:0.82em;width:auto;vertical-align:-0.05em;margin-left:2px;"></div>
+
   <div class="timeline-year"><span class="year-label">2026</span></div>
-  <div class="timeline-item"><span class="timeline-month">Dec</span> <b>Latent2World</b> is accepted to <span class="text-accent">ICLR 2027</span> <img src="{{ '/assets/img/flags/us.svg' | relative_url }}" alt="USA" style="height:0.82em;width:auto;vertical-align:-0.05em;margin-left:2px;"></div>
   <div class="timeline-item"><span class="timeline-month">Dec</span> New award: <span class="text-accent">Best Reviewer Award</span> at ACCV 2026.</div>
   <div class="timeline-item"><span class="timeline-month">Oct</span> New preprint is out: <b><a href="https://hchoi256.github.io/projects/latent2world/">Latent2World</a></b>.</div>
   <div class="timeline-item"><span class="timeline-month">Aug</span> New preprint is out: <b><a href="https://arxiv.org/abs/2608.11616">MBA</a></b>.</div>
