@@ -106,6 +106,13 @@
 .result-tabs{justify-content:flex-start}
 .result-panel-head{max-width:930px;margin:0 0 1rem;text-align:left}
 .result-panel-head .section-copy{max-width:930px;margin:0;text-align:left}
+    /* Camera-ready Figures 1 and 2: retain the original side-by-side presentation. */
+    .camera-figure-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.85rem;align-items:start}
+    .camera-figure-panel{min-width:0}
+    .camera-figure-title{font-family:'Google Sans',sans-serif;text-align:center;color:var(--ink);font-weight:700;font-size:.93rem;margin:.25rem 0 .6rem;line-height:1.35}
+    .camera-figure-panel .paper-image{height:auto;object-fit:contain}
+    @media screen and (max-width:600px){.camera-figure-pair{grid-template-columns:1fr;gap:1rem}}
+    .additional-results .result-panel-head:not(:first-child){margin-top:1.8rem}
   </style>
  </head>
  <body>
@@ -161,7 +168,7 @@
      Abstract
     </h2>
     <p class="abstract">
-     Pixel-space world models have recently emerged as a promising approach for GUI agents, predicting future screens prior to execution and subsequently re-perceiving them for action selection. However, this two-stage paradigm faces two key challenges in GUI environments: (L1) the high computational cost of pixel reconstruction and (L2) the need to reconstruct large and diverse appearance-level details beyond what is required for action selection. In practice, this screen-generation objective can induce an identity shortcut problem, where future-state prediction largely preserves the current state rather than capturing action-induced changes. In this work, we reformulate GUI world modeling by shifting the prediction target from full-screen reconstruction to action-induced future information in latent space. Concretely, we leverage a large multimodal model as the latent world model, whose shared representations support two dedicated heads for both action selection and predictive transition modeling. The action head directly translates these latent representations into action selection, while the transition head captures action-conditioned future information. To mitigate the identity shortcut, we further introduce an action-aware contrastive objective that encourages the transition representations to capture discriminative action-induced changes. Extensive experiments across offline and online GUI settings show that our method achieves up to 31.9% and 40.6% relative gains in success rate over pixel-space world models, respectively, while substantially reducing inference latency by up to 98.9%.
+     Pixel-space world models have recently emerged as a promising approach for GUI agents, predicting future screens prior to execution and subsequently re-perceiving them for action selection. However, this two-stage paradigm faces two key challenges in GUI environments: (L1) the high computational cost of pixel reconstruction and (L2) the need to reconstruct large and diverse appearance-level details beyond what is required for action selection. In practice, this screen-generation objective can induce an identity shortcut problem, where future-state prediction largely preserves the current state rather than capturing action-induced changes. In this work, we reformulate GUI world modeling by shifting the prediction target from full-screen reconstruction to action-induced future information in latent space. Concretely, we leverage a large multimodal model as the latent world model, whose shared representations support two dedicated heads for both action selection and predictive transition modeling. The latent action head translates these latent representations into action selection, while the transition head captures action-conditioned future information. To mitigate the identity shortcut, we further introduce an action-aware contrastive objective that encourages the transition representations to capture discriminative action-induced changes. Extensive experiments across offline and online GUI settings show that our method achieves up to 31.9% and 40.6% relative gains in success rate over pixel-space world models, respectively, while substantially reducing inference latency by up to 98.9%.
     </p>
    </div>
   </section>
@@ -171,7 +178,7 @@
      Why Latent World Modeling?
     </h2>
     <p class="lead-copy">
-     Figure 2 highlights two mismatches in pixel-space GUI world modeling.
+     Figures 1 and 2 of the paper highlight two mismatches in pixel-space GUI world modeling.
      <strong>
       (a)
      </strong>
@@ -182,7 +189,16 @@
      GUI transitions show lower similarity and much wider variation than natural-video transitions, making exact future-screen reconstruction an unnecessarily difficult target.
     </p>
     <div class="figure-shell">
-     <img alt="Performance-efficiency gains and GUI transition variability" class="paper-image" src="./static/images/figure2.png"/>
+     <div class="camera-figure-pair">
+      <div class="camera-figure-panel">
+       <div class="camera-figure-title">(a) Performance–Efficiency Gains</div>
+       <img alt="Camera-ready Figure 1: updated AndroidWorld success rates and runtime for GPT-5.6 and Qwen3-VL-8B" class="paper-image" src="./static/images/camera_ready_performance.png"/>
+      </div>
+      <div class="camera-figure-panel">
+       <div class="camera-figure-title">(b) GUI Transition Variability</div>
+       <img alt="Camera-ready Figure 2: transition-similarity distributions using DINOv2 and SigLIP2" class="paper-image" src="./static/images/camera_ready_transition.png"/>
+      </div>
+     </div>
     </div>
     <p class="figure-caption">
      <strong>
@@ -209,7 +225,7 @@
      Mitigating the Identity Shortcut
     </h2>
     <p class="lead-copy">
-     Figure 3 exposes the
+     Figure 4 of the paper exposes the
      <strong>
       identity shortcut
      </strong>
@@ -318,7 +334,7 @@
      <strong>
       Offline
      </strong>
-     step-level evaluation on AndroidControl and AITZ. Online is shown by default; use the buttons or swipe on mobile to switch views.
+     step-level evaluation on AndroidControl and AITZ, along with OOD generalization and module ablation. Online is shown by default; use the buttons or swipe on mobile to switch views.
     </p>
     <div class="results-switcher" id="results-switcher">
      <div aria-label="Experimental result views" class="result-tabs" role="tablist">
@@ -328,9 +344,12 @@
       <button aria-selected="false" class="result-tab" data-result-index="1" role="tab" type="button">
        Offline
       </button>
+      <button aria-selected="false" class="result-tab" data-result-index="2" role="tab" type="button">
+       OOD &amp; Ablation
+      </button>
      </div>
      <div class="swipe-hint">
-      Swipe left / right to switch between Online and Offline
+      Swipe left / right to switch between result views
      </div>
      <div class="result-panel is-active" data-result-panel="0">
       <div class="result-panel-head">
@@ -343,7 +362,7 @@
        <p class="section-copy">
         Across five backbones on AndroidWorld, Latent2World improves Overall SR over the corresponding base agent by
         <strong>
-         +4.5 to +12.5 points
+         +4.3 to +12.1 points
         </strong>
         , while avoiding the large runtime cost of pixel-space future generation.
        </p>
@@ -390,16 +409,16 @@
            Base
           </td>
           <td>
-           68.33
+           67.21
           </td>
           <td>
-           50.00
+           47.22
           </td>
           <td>
-           16.67
+           15.79
           </td>
           <td>
-           54.46
+           52.59
           </td>
           <td>
            363.8K
@@ -418,16 +437,16 @@
            Code2World
           </td>
           <td>
-           68.33
+           67.21
           </td>
           <td>
-           52.94
+           50.00
           </td>
           <td>
-           22.22
+           21.05
           </td>
           <td>
-           56.25
+           54.31
           </td>
           <td>
            525.4K
@@ -446,16 +465,16 @@
            Diffusion2Image
           </td>
           <td>
-           68.33
+           67.21
           </td>
           <td>
-           47.06
+           44.44
           </td>
           <td>
-           16.67
+           15.79
           </td>
           <td>
-           53.57
+           51.72
           </td>
           <td>
            –
@@ -474,16 +493,16 @@
            Latent (Ours)
           </td>
           <td>
-           73.33
+           72.13
           </td>
           <td>
-           58.82
+           55.56
           </td>
           <td>
-           27.78
+           26.32
           </td>
           <td>
-           61.61
+           59.48
           </td>
           <td>
            329.4K
@@ -503,16 +522,16 @@
            Base
           </td>
           <td>
-           70.00
+           68.85
           </td>
           <td>
-           52.94
+           50.00
           </td>
           <td>
-           33.33
+           31.58
           </td>
           <td>
-           58.93
+           56.90
           </td>
           <td>
            204.6K
@@ -531,16 +550,16 @@
            Code2World
           </td>
           <td>
-           71.67
+           70.49
           </td>
           <td>
-           52.94
+           50.00
           </td>
           <td>
-           22.22
+           21.05
           </td>
           <td>
-           58.04
+           56.03
           </td>
           <td>
            310.0K
@@ -559,16 +578,16 @@
            Diffusion2Image
           </td>
           <td>
-           68.33
+           67.21
           </td>
           <td>
-           52.94
+           50.00
           </td>
           <td>
-           22.22
+           21.05
           </td>
           <td>
-           55.75
+           54.31
           </td>
           <td>
            –
@@ -587,16 +606,16 @@
            Latent (Ours)
           </td>
           <td>
-           73.33
+           72.13
           </td>
           <td>
-           58.82
+           55.56
           </td>
           <td>
-           38.89
+           36.84
           </td>
           <td>
-           63.39
+           61.21
           </td>
           <td>
            200.4K
@@ -616,16 +635,16 @@
            Base
           </td>
           <td>
-           25.00
+           24.59
           </td>
           <td>
-           5.88
+           5.56
           </td>
           <td>
            0.00
           </td>
           <td>
-           15.18
+           14.66
           </td>
           <td>
            226.1K
@@ -644,16 +663,16 @@
            Code2World
           </td>
           <td>
-           26.67
-          </td>
-          <td>
-           5.88
+           26.23
           </td>
           <td>
            5.56
           </td>
           <td>
-           16.69
+           5.26
+          </td>
+          <td>
+           16.38
           </td>
           <td>
            421.64K
@@ -672,16 +691,16 @@
            Diffusion2Image
           </td>
           <td>
-           26.67
+           26.23
           </td>
           <td>
-           5.88
+           5.56
           </td>
           <td>
            0.00
           </td>
           <td>
-           16.07
+           15.52
           </td>
           <td>
            –
@@ -700,16 +719,16 @@
            Latent (Ours)
           </td>
           <td>
-           33.33
+           32.79
           </td>
           <td>
-           11.76
+           11.11
           </td>
           <td>
-           5.56
+           5.26
           </td>
           <td>
-           22.32
+           21.55
           </td>
           <td>
            229.0K
@@ -729,16 +748,16 @@
            Base
           </td>
           <td>
-           41.67
+           40.98
           </td>
           <td>
-           14.71
+           13.89
           </td>
           <td>
-           5.56
+           5.26
           </td>
           <td>
-           27.68
+           26.72
           </td>
           <td>
            105.9K
@@ -757,16 +776,16 @@
            Code2World
           </td>
           <td>
-           38.33
+           37.70
           </td>
           <td>
-           20.59
+           19.44
           </td>
           <td>
-           11.11
+           10.53
           </td>
           <td>
-           28.57
+           27.59
           </td>
           <td>
            288.4K
@@ -785,16 +804,16 @@
            Diffusion2Image
           </td>
           <td>
-           53.33
+           52.46
           </td>
           <td>
-           14.71
+           13.89
           </td>
           <td>
-           5.56
+           5.26
           </td>
           <td>
-           33.93
+           32.76
           </td>
           <td>
            –
@@ -813,16 +832,16 @@
            Latent (Ours)
           </td>
           <td>
-           55.00
+           54.10
           </td>
           <td>
-           26.47
+           25.00
           </td>
           <td>
-           16.67
+           15.79
           </td>
           <td>
-           40.18
+           38.79
           </td>
           <td>
            129.3K
@@ -842,16 +861,16 @@
            Base
           </td>
           <td>
-           56.67
+           55.74
           </td>
           <td>
-           32.35
+           30.56
           </td>
           <td>
-           11.11
+           10.53
           </td>
           <td>
-           41.96
+           40.52
           </td>
           <td>
            320.8K
@@ -870,16 +889,16 @@
            Code2World
           </td>
           <td>
-           58.33
+           57.38
           </td>
           <td>
-           35.29
+           33.33
           </td>
           <td>
-           11.11
+           10.53
           </td>
           <td>
-           43.75
+           42.24
           </td>
           <td>
            597.3K
@@ -898,16 +917,16 @@
            Diffusion2Image
           </td>
           <td>
-           55.00
+           54.10
           </td>
           <td>
-           26.47
+           25.00
           </td>
           <td>
-           5.56
+           5.26
           </td>
           <td>
-           38.39
+           37.07
           </td>
           <td>
            –
@@ -926,16 +945,16 @@
            Latent (Ours)
           </td>
           <td>
-           60.00
+           59.02
           </td>
           <td>
-           38.23
+           36.11
           </td>
           <td>
-           16.67
+           15.79
           </td>
           <td>
-           46.42
+           44.83
           </td>
           <td>
            385.4K
@@ -1507,6 +1526,21 @@
        AC = AndroidControl. SR requires both the predicted action type and argument to be correct.
       </p>
      </div>
+     <div class="result-panel additional-results" data-result-panel="2">
+      <div class="result-panel-head">
+       <div class="result-eyebrow">Out-of-Distribution Evaluation</div>
+       <h3 class="result-panel-title">GUI-Odyssey</h3>
+       <p class="section-copy">Latent2World achieves the highest SR for both evaluated backbones on unseen cross-app GUI trajectories.</p>
+      </div>
+      <div class="result-table-wrap"><table class="result-table"><thead><tr><th scope="col">Backbone</th><th scope="col">Setting</th><th scope="col">Type</th><th scope="col">Grounding</th><th scope="col">SR</th></tr></thead><tbody><tr class="group-start"><td>GUI-Owl-7B</td><td>Base</td><td>69.09</td><td>38.97</td><td>33.73</td></tr><tr><td></td><td>Code2World</td><td>66.77</td><td>32.13</td><td>27.78</td></tr><tr><td></td><td>Diffusion2Image</td><td>67.57</td><td>31.11</td><td>26.83</td></tr><tr class="ours"><td></td><td>Latent (Ours)</td><td>70.15</td><td>39.07</td><td>34.73</td></tr><tr class="group-start"><td>Qwen3-VL-8B</td><td>Base</td><td>77.72</td><td>62.45</td><td>52.07</td></tr><tr><td></td><td>Code2World</td><td>77.28</td><td>59.70</td><td>49.94</td></tr><tr><td></td><td>Diffusion2Image</td><td>77.93</td><td>62.98</td><td>51.44</td></tr><tr class="ours"><td></td><td>Latent (Ours)</td><td>77.91</td><td>62.26</td><td>52.13</td></tr></tbody></table></div>
+      <div class="result-panel-head">
+       <div class="result-eyebrow">Module Ablation</div>
+       <h3 class="result-panel-title">AndroidWorld</h3>
+       <p class="section-copy">The full latent model achieves 38.79 SR, compared with 26.72 for the base agent. Predictive transition learning and the contrastive objective both improve performance.</p>
+      </div>
+      <div class="result-table-wrap"><table class="result-table"><thead><tr><th scope="col">Group</th><th scope="col">Action Selection</th><th scope="col">Contrastive Learning</th><th scope="col">Transition Head</th><th scope="col">SR</th></tr></thead><tbody><tr><td>I</td><td>✗</td><td>✗</td><td>✗</td><td>26.72</td></tr><tr><td>I-a</td><td>C2W</td><td>✗</td><td>✗</td><td>31.03</td></tr><tr><td>I-b</td><td>C2W-FT</td><td>✗</td><td>✗</td><td>34.48</td></tr><tr><td>II</td><td>Latent</td><td>✗</td><td>✗</td><td>35.34</td></tr><tr><td>III</td><td>Latent</td><td>✗</td><td>✓</td><td>37.07</td></tr><tr class="ours"><td>IV</td><td>Latent</td><td>✓</td><td>✓</td><td>38.79</td></tr></tbody></table></div>
+      <p class="table-note">C2W = Code2World; C2W-FT = fine-tuned Code2World. Results correspond to Tables 3 and 4 of the camera-ready paper.</p>
+     </div>
     </div>
    </div>
   </section>
@@ -1535,11 +1569,11 @@
     <h2 class="title is-3 section-title">
      BibTeX
     </h2>
-    <pre><code>@misc{yu2026latentworldaction,
+    <pre><code>@inproceedings{yu2027latentworldaction,
   title  = {Latent World Action Model for GUI Agents},
   author = {Seungjun Yu and Hojun Choi and Seojeong Park and Jaeyo Shin and Hyunjung Shim},
-  year   = {2026},
-  note   = {Preprint}
+  booktitle = {International Conference on Learning Representations},
+  year   = {2027}
 }</code></pre>
    </div>
   </section>
