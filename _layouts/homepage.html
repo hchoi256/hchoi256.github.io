@@ -57,7 +57,17 @@
         <span class="image avatar avatar-portrait">
           <img src="{{ site.avatar }}" alt="{{ site.title | escape }}" />
           {% if site.open_to_work %}
-          <span class="avatar-work-banner">{{ site.open_to_work_label | default: "OPEN TO WORK" | escape }}</span>
+          <span class="avatar-work-arc" role="img" aria-label="{{ site.open_to_work_label | default: '#OPENTOWORK' | escape }}">
+            <span class="avatar-work-gradient" aria-hidden="true"></span>
+            <svg class="avatar-work-type" viewBox="0 0 200 200" aria-hidden="true" focusable="false">
+              <defs>
+                <path id="avatar-status-curve" d="M 13.2,92.4 A 87,87 0 0 0 170.4,151.1" />
+              </defs>
+              <text text-anchor="middle" class="avatar-work-label">
+                <textPath href="#avatar-status-curve" startOffset="43%">{{ site.open_to_work_label | default: "#OPENTOWORK" | escape }}</textPath>
+              </text>
+            </svg>
+          </span>
           {% endif %}
         </span>
         {% endif %}
