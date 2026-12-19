@@ -1,34 +1,41 @@
 (function () {
-  var storageKey = "preferred-theme";
+  // New opt-in key: old theme versions saved the OS theme automatically.
+  var storageKey = "homepage-theme-choice";
   var root = document.documentElement;
   var choices;
 
-  function getSystemTheme() {
-    return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  function normalizeTheme(theme) {
+    return theme === "light" || theme === "dark" ? theme : "dark";
   }
 
   function getTheme() {
-    return localStorage.getItem(storageKey) || getSystemTheme();
+    try {
+      return normalizeTheme(localStorage.getItem(storageKey));
+    } catch (error) {
+      return "dark";
+    }
   }
 
-  function setTheme(theme) {
+  function setTheme(theme, remember) {
+    theme = normalizeTheme(theme);
     root.setAttribute("data-theme", theme);
-    localStorage.setItem(storageKey, theme);
-
+    if (remember) {
+      try {
+        localStorage.setItem(storageKey, theme);
+      } catch (error) { /* Theme still switches when storage is unavailable. */ }
+    }
     if (!choices) return;
     choices.forEach(function (choice) {
-      var isActive = choice.dataset.themeChoice === theme;
-      choice.setAttribute("aria-pressed", String(isActive));
+      choice.setAttribute("aria-pressed", String(choice.dataset.themeChoice === theme));
     });
   }
 
   function init() {
     choices = document.querySelectorAll("[data-theme-choice]");
-    setTheme(getTheme());
-
+    setTheme(getTheme(), false);
     choices.forEach(function (choice) {
       choice.addEventListener("click", function () {
-        setTheme(choice.dataset.themeChoice);
+        setTheme(choice.dataset.themeChoice, true);
       });
     });
   }

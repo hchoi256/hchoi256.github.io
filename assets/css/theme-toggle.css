@@ -398,3 +398,75 @@ header .social-icons a {
 :root[data-theme="dark"] .about-card .about-ascii code {
   color: #ffffff !important;
 }
+
+/* Explicit theme controls also set native controls and timeline contrast. */
+:root[data-theme="dark"] { color-scheme: dark; }
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"] .timeline::before {
+  background: linear-gradient(to bottom, #476b56, #578b6b);
+}
+:root[data-theme="light"] .timeline::before {
+  background: linear-gradient(to bottom, #9fc7ad, #8ccba0);
+}
+:root[data-theme="dark"] .timeline-year::before,
+:root[data-theme="dark"] .timeline-item::before { border-color: #20212b; }
+:root[data-theme="light"] .timeline-year::before,
+:root[data-theme="light"] .timeline-item::before { border-color: #fff; }
+:root[data-theme="dark"] .timeline-month { color: #a7afb1; }
+:root[data-theme="light"] .timeline-month { color: #8a8a8a; }
+
+/* Original portrait retained: a shallow sage ribbon overlays its bottom edge. */
+header .image.avatar.avatar-portrait {
+  display: inline-block;
+  position: relative;
+  width: 144px;
+  height: 144px;
+  max-width: 100%;
+  margin: 20px auto;
+  padding: 0;
+  border-radius: 50%;
+  overflow: hidden;
+  vertical-align: middle;
+  isolation: isolate;
+  box-shadow: 0 0 0 1px rgba(137, 181, 154, .35);
+}
+header .image.avatar.avatar-portrait img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  border-radius: 0;
+  object-fit: cover;
+  object-position: center;
+}
+.avatar-work-banner {
+  position: absolute;
+  inset: auto 0 0;
+  height: 28%;
+  box-sizing: border-box;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 7px 3px 0;
+  border-radius: 50% 50% 0 0 / 24% 24% 0 0;
+  border-top: 1px solid rgba(255, 255, 255, .35);
+  background: #377456;
+  color: #fff;
+  font-family: 'Raleway', sans-serif;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: .045em;
+  line-height: 1.1;
+  text-align: center;
+  white-space: nowrap;
+}
+:root[data-theme="dark"] .avatar-work-banner { background: #3a7557; }
+@media screen and (max-width: 960px) {
+  header .image.avatar.avatar-portrait { width: 117px; height: 117px; }
+  .avatar-work-banner { font-size: 8.5px; padding-top: 6px; }
+}
+@media screen and (max-width: 480px) {
+  header .image.avatar.avatar-portrait { width: 95px; height: 95px; }
+  .avatar-work-banner { font-size: 7.3px; padding-top: 4px; letter-spacing: .025em; }
+}

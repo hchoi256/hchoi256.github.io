@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="{{ site.lang | default: "en-US" }}">
+<html data-theme="dark" lang="{{ site.lang | default: "en-US" }}">
   <head>
     <title>{{ site.title }} | {{site.affiliation}}</title>
 
@@ -15,9 +15,13 @@
     {% endif %}
     <script>
       (function () {
-        var storedTheme = localStorage.getItem("preferred-theme");
-        var systemTheme = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
-        document.documentElement.setAttribute("data-theme", storedTheme || systemTheme);
+        // Dark by default; only an explicit visitor choice takes precedence.
+        var theme = "dark";
+        try {
+          var storedTheme = localStorage.getItem("homepage-theme-choice");
+          if (storedTheme === "light" || storedTheme === "dark") theme = storedTheme;
+        } catch (error) { /* Continue with the dark default if storage is unavailable. */ }
+        document.documentElement.setAttribute("data-theme", theme);
       })();
     </script>
 
@@ -50,7 +54,12 @@
       <header>
         
         {% if site.avatar %}
-        <a class="image avatar"><img src="{{ site.avatar }}" alt="avatar" /></a>
+        <span class="image avatar avatar-portrait">
+          <img src="{{ site.avatar }}" alt="{{ site.title | escape }}" />
+          {% if site.open_to_work %}
+          <span class="avatar-work-banner">{{ site.open_to_work_label | default: "OPEN TO WORK" | escape }}</span>
+          {% endif %}
+        </span>
         {% endif %}
 
         <h1>{{ site.title }}</h1>
