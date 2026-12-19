@@ -313,3 +313,88 @@ header .social-icons a {
 @media (prefers-reduced-motion: reduce) {
   .projects-button::before { animation: none; }
 }
+
+/* Link treatment and academic honors — light/dark palettes. */
+:root,
+:root[data-theme="light"] {
+  --accent-academic-honor: #cc4d42;
+  --text-link-color: #365f89;
+  --text-link-bg: #f0f6f1;
+  --text-link-border: #d4e4d8;
+  --text-link-hover-bg: #e4f0e7;
+  --text-link-hover-border: #85aa92;
+  --note-link-bg: #fff8ef;
+  --note-link-border: #f2dfc5;
+}
+
+:root[data-theme="dark"] {
+  --accent-academic-honor: #ff8b7d;
+  --text-link-color: #a7cfea;
+  --text-link-bg: #2b3834;
+  --text-link-border: #4d6658;
+  --text-link-hover-bg: #384b40;
+  --text-link-hover-border: #80ae91;
+  --note-link-bg: #3d342b;
+  --note-link-border: #73583e;
+}
+
+:root .site-accent.accent-academic-honor {
+  color: var(--accent-academic-honor);
+}
+
+/* Soft inline outlines, including long titles that wrap across lines. */
+:root[data-theme] section a[href]:not(.btn):not(.projects-button),
+:root[data-theme] header > a[href]:not(.avatar) {
+  color: var(--text-link-color);
+  background-color: var(--text-link-bg);
+  border: 1px solid var(--text-link-border);
+  border-radius: 4px;
+  padding: 0 3px;
+  text-decoration: none;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  overflow-wrap: anywhere;
+  transition: background-color .15s ease, border-color .15s ease;
+}
+
+:root[data-theme] section a[href]:not(.btn):not(.projects-button):hover,
+:root[data-theme] header > a[href]:not(.avatar):hover {
+  background-color: var(--text-link-hover-bg);
+  border-color: var(--text-link-hover-border);
+}
+
+:root[data-theme] section a[href]:focus-visible,
+:root[data-theme] header a[href]:focus-visible {
+  outline: 2px solid var(--filter-active-border);
+  outline-offset: 2px;
+}
+
+/* Preserve the Hugging Face warm accent and match its surrounding outline. */
+:root[data-theme] .publications .periodical a[href]:not(.btn) {
+  background-color: var(--note-link-bg);
+  border-color: var(--note-link-border);
+}
+
+/* Existing PDF / Code / Project Page action links retain their compact shape. */
+:root[data-theme] .publications ol.bibliography li .links a.btn {
+  color: var(--text-link-color);
+  background-color: var(--text-link-bg);
+  border-color: var(--text-link-border);
+  border-radius: 4px;
+}
+:root[data-theme] .publications ol.bibliography li .links a.btn:hover {
+  background-color: var(--text-link-hover-bg);
+  border-color: var(--text-link-hover-border);
+}
+
+/* Linked professor names should be visibly bold; keep ASCII fully legible. */
+:root[data-theme] .about-card a[href] {
+  font-weight: 700 !important;
+}
+:root[data-theme="light"] .about-card .about-ascii {
+  color: #595959 !important;
+}
+:root[data-theme="dark"] .about-card .about-ascii,
+:root[data-theme="dark"] .about-card .about-ascii code {
+  color: #ffffff !important;
+}

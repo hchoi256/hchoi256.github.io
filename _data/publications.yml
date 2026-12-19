@@ -15,7 +15,7 @@ main:
   authors: '<span class="highlight"><b><u>Hojun Choi</u></b></span>, Jaeyo Shin, Suin Lee, and Hyunjung Shim<span style="font-size: 0.68em; vertical-align: super; line-height: 0;">†</span>'
   special_note: '<a href="https://huggingface.co/papers/2608.11616" target="_blank" rel="noopener noreferrer" style="color: #f97316 !important; font-weight: 700; text-decoration: none;">🤗 Hugging Face Daily
     Paper</a>'
-  selected: true
+  selected: false
   badge_type: preprint
   conference_short: Preprint
   conference: Preprint, 2026.

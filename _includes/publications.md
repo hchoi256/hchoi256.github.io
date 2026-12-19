@@ -11,7 +11,7 @@
 
 {% for link in site.data.publications.main %}
 
-<li class="publication-item{% if link.selected == true %} is-selected{% endif %}">
+<li class="publication-item{% if link.selected == true and link.badge_type != "preprint" and link.conference_short != "Preprint" %} is-selected{% endif %}">
 <div class="pub-row">
   <div class="col-sm-3 abbr" style="position: relative;padding-right: 15px;padding-left: 15px;">
     {% if link.image %}
