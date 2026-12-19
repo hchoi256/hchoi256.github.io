@@ -42,7 +42,7 @@
     </div>
     <div style="text-align: right; white-space: nowrap;">
       <div>Jan. 2017 – Dec. 2022</div>
-      <div><span class="text-accent" style="font-weight: 700 !important;">Dean's List Recipient</span></div>
+      <div><span class="site-accent accent-award">Dean's List Recipient</span></div>
     </div>
   </div>
 

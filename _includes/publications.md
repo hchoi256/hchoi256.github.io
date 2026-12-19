@@ -1,18 +1,32 @@
 <h2 id="publications" style="margin: 2px 0 6px;">Publications</h2>
-<p style="margin: 0 0 20px; color: gray; font-size: 0.9em;"><em><strong>*:</strong> denotes equal contribution. <strong>†:</strong> denotes corresponding author.</em></p>
+<div class="publication-filter" role="group" aria-label="Filter publications" markdown="0">
+<input type="radio" name="publication-filter" id="publication-all" class="publication-filter-input" checked="checked" />
+<label for="publication-all" class="publication-filter-pill">All</label>
+<input type="radio" name="publication-filter" id="publication-selected" class="publication-filter-input" />
+<label for="publication-selected" class="publication-filter-pill">Selected</label>
+<p class="publication-legend"><em><strong>*:</strong> denotes equal contribution. <strong>†:</strong> denotes corresponding author.</em></p>
 
 <div class="publications">
 <ol class="bibliography">
 
 {% for link in site.data.publications.main %}
 
-<li>
+<li class="publication-item{% if link.selected == true %} is-selected{% endif %}">
 <div class="pub-row">
   <div class="col-sm-3 abbr" style="position: relative;padding-right: 15px;padding-left: 15px;">
     {% if link.image %}
-    <img src="{{ link.image }}" class="teaser img-fluid z-depth-1" style="width=100;height=40%">
-    {% if link.conference_short %}
-    <abbr class="badge">{{ link.conference_short }}</abbr>
+    <img src="{{ link.image }}" class="teaser img-fluid z-depth-1" alt="Teaser for {{ link.title | escape }}">
+    {% if link.conference_short or link.workshop_short %}
+    <div class="publication-badge-stack">
+      {% if link.conference_short %}
+      {% assign badge_type = link.badge_type | default: "main" %}
+      {% if link.conference_short == "Preprint" %}{% assign badge_type = "preprint" %}{% endif %}
+      <span class="badge venue-badge venue-badge--{{ badge_type }}">{{ link.conference_short }}</span>
+      {% endif %}
+      {% if link.workshop_short %}
+      <span class="badge venue-badge venue-badge--workshop">{{ link.workshop_short }}</span>
+      {% endif %}
+    </div>
     {% endif %}
     {% endif %}
   </div>
@@ -30,7 +44,7 @@
       <div class="periodical">{{ link.special_note }}</div>
       {% endif %}
       {% if link.notes %}
-      <div class="periodical"><strong style="color:#e74d3c; font-weight:700 !important;">🎉 {{ link.notes }}</strong></div>
+      <div class="periodical"><strong class="site-accent accent-oral">🎉 {{ link.notes }}</strong></div>
       {% endif %}
       <div class="periodical"><em>{{ link.conference }}</em></div>
     <div class="links">
@@ -59,9 +73,9 @@
   </div>
 </div>
 </li>
-<br>
 
 {% endfor %}
 
 </ol>
+</div>
 </div>
